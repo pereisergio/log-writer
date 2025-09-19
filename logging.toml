@@ -1,0 +1,66 @@
+version = 1
+disable_existing_loggers = false
+
+[formatters.console]
+"()" = "log_writer.ColorFormatter"
+format = "%(message)s"
+
+[formatters.json]
+"()" = "log_writer.JSONLogFormatter"
+"include_keys" = [
+    "created",
+    "message",
+    "levelname",
+    "name",
+    "filename",
+    "module",
+    "exc_info",
+    "lineno",
+    "threadName",
+    "processName",
+    "taskName",
+    "args",
+]
+
+[filters.only_debug_info]
+"()" = "log_writer.MaxLevelFilter"
+max_level = "INFO"
+
+[handlers.stdout]
+class = "logging.StreamHandler"
+formatter = "console"
+level = "DEBUG"
+filters = ["only_debug_info"]
+stream = "ext://sys.stdout"
+
+[handlers.stderr]
+class = "logging.StreamHandler"
+formatter = "console"
+level = "WARNING"
+stream = "ext://sys.stderr"
+
+[handlers.file]
+"()" = "log_writer.DailyJSONFileHandler"
+level = "DEBUG"
+formatter = "json"
+when = "midnight"
+interval = 1
+backupCount = 30
+encoding = "utf-8"
+
+[handlers.queue]
+class = "logging.handlers.QueueHandler"
+handlers = ["file", "stdout", "stderr"]
+respect_handler_level = true
+
+[root]
+handlers = ["queue"]
+
+[loggers.myapp]
+level = "DEBUG"
+
+[loggers.test_app]
+level = "DEBUG"
+
+[loggers.config_test]
+level = "DEBUG"
