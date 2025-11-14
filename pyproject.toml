@@ -6,7 +6,7 @@ readme = "README.md"
 authors = [
     { name = "Sergio Pereira Junior", email = "pereisergio@outlook.com" }
 ]
-requires-python = ">=3.13"
+requires-python = ">=3.12"
 dependencies = []
 
 [dependency-groups]
